@@ -1,106 +1,14 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
-<title>GDC Salur | Student ID Verification</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#193248;font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}main{max-width:590px;margin:24px auto;padding:0 12px}header{background:#082f53;color:#fff;border-radius:15px 15px 0 0;padding:24px 15px;text-align:center;border-bottom:4px solid #d0b16e}header p{margin:0;font-size:14px}h1{font-size:24px;line-height:1.25;margin:8px 0 0}.panel{background:#fff;border:1px solid #d5e0e9;border-top:0;border-radius:0 0 15px 15px;padding:22px}.state{font-size:23px;line-height:1.3;font-weight:750;text-align:center;margin:0 0 8px;overflow-wrap:anywhere}.state.ok{color:#087647}.state.bad{color:#b42318}.state.warn{color:#965f12}.message{text-align:center;margin:0 0 16px;overflow-wrap:anywhere}.item{display:grid;grid-template-columns:minmax(100px,37%) 1fr;gap:12px;padding:12px 0;border-top:1px solid #e0e8ef;overflow-wrap:anywhere}.item dt{font-size:14px;color:#526578}.item dd{margin:0;font-weight:650}dl{margin:0}form{margin-top:18px}label{display:block;font-weight:650;margin-bottom:6px}input{display:block;width:100%;min-width:0;border:1px solid #aebfce;border-radius:9px;padding:12px;font:inherit;color:inherit}button{display:block;width:100%;border:0;border-radius:9px;padding:12px;margin-top:12px;background:#174a78;color:#fff;font:inherit;font-weight:650;cursor:pointer}button:disabled{opacity:.6;cursor:wait}.secondary{background:#eaf1f6;color:#174a78}.help{font-size:13px;color:#526578;margin:8px 0 0}footer{font-size:12px;color:#647487;text-align:center;margin:16px 0}[hidden]{display:none!important}button:focus-visible,input:focus-visible{outline:3px solid #c9a65d;outline-offset:2px}@media(max-width:420px){main{margin:12px auto}.panel{padding:16px}h1{font-size:22px}}
-</style>
-</head>
-<body><main>
-<header><p>Government Degree College, Salur</p><h1>Student ID Card Verification</h1></header>
-<section class="panel">
-<div id="result" role="status" aria-live="polite">
-<h2 id="state" class="state">Verify a student ID card</h2>
-<p id="message" class="message">Open a card's QR link or paste an existing verification link below.</p>
-<dl id="fields"></dl>
-</div>
-<form id="form" autocomplete="off"><label for="code">QR verification link</label>
-<input id="code" type="text" maxlength="600" placeholder="Paste the complete scanned link" autocapitalize="none" spellcheck="false" required>
-<button id="submit" type="submit">Verify ID Card</button>
-<p class="help">Only Salur student verification links are accepted. No Google sign-in is required on this page.</p>
-</form>
-<button id="retry" type="button" class="secondary" hidden>Retry Verification</button>
-<button id="again" type="button" class="secondary" hidden>Verify Another Card</button>
-</section><footer>IQAC · Government Degree College, Salur</footer>
-</main>
-<script>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>GDC Salur | Student ID Verification</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f8;color:#17283d;font:16px Arial,sans-serif}main{max-width:580px;margin:24px auto;background:white;border:1px solid #cfdbe8;border-radius:16px;overflow:hidden}header{background:#052b53;color:white;text-align:center;padding:26px 16px}h1{font-size:22px;margin:0 0 8px}header p{margin:0;font-size:14px}section{padding:24px}.symbol{text-align:center;font-size:42px}.state{font-size:24px;font-weight:bold;text-align:center;margin:10px 0}.message{text-align:center;line-height:1.5}.item{display:grid;grid-template-columns:38% 1fr;gap:10px;border-top:1px solid #e4eaf1;padding:13px 0;overflow-wrap:anywhere}.item span{color:#536579;font-size:14px}footer{text-align:center;color:#536579;font-size:12px;border-top:1px solid #e4eaf1;padding:16px;line-height:1.6}button{display:block;margin:20px auto 0;padding:12px 22px;border:0;border-radius:8px;background:#052b53;color:white;font:inherit;cursor:pointer}button[hidden]{display:none}@media(max-width:600px){main{margin:12px}section{padding:18px}}
+</style></head><body><main><header><h1>GOVERNMENT DEGREE COLLEGE<br>SALUR</h1><p>Student ID Card Verification System</p></header><section aria-live="polite"><div id="symbol" class="symbol" aria-hidden="true">⌛</div><h2 id="state" class="state">Verifying…</h2><p id="message" class="message">Please wait.</p><div id="fields"></div><button id="retry" hidden>Retry verification</button></section><footer>Limited card details only. Compare the printed card and photograph with the holder.<br>IQAC · Government Degree College, Salur</footer></main><script>
 'use strict';
-const API='https://script.google.com/macros/s/AKfycbzKWtTPHxMIPuTorb8bh-fpYFSluxC2bzPRf9Aik0NkwBXFpct81XGJ3Vpcq8Jxgn3t/exec';
+const endpoint='https://script.google.com/macros/s/AKfycbzKWtTPHxMIPuTorb8bh-fpYFSluxC2bzPRf9Aik0NkwBXFpct81XGJ3Vpcq8Jxgn3t/exec';
+const params=new URLSearchParams(location.search), tokens=params.getAll('v');
 const $=id=>document.getElementById(id);
-const ALLOWED=['VERIFIED — ACTIVE','PILOT MATCH','REVOKED','EXPIRED','INVALID','UNAVAILABLE'];
-const LABELS=['Student Name','Student ID','Course','Year of Study','Admission Batch','Valid Upto'];
-const TOKEN=/^[a-f0-9]{64}$/;
-let busy=false,lastToken=null;
-function singleToken(params){const vals=params.getAll('v');return vals.length===1&&TOKEN.test(vals[0])?vals[0]:null;}
-function parseLink(value){
-  const s=String(value||'').trim();
-  if(TOKEN.test(s))return s;
-  try{
-    const u=new URL(s),api=new URL(API),here=new URL(location.href);
-    if(u.username||u.password||u.protocol!=='https:')return null;
-    if(u.origin===api.origin&&u.pathname===api.pathname)return singleToken(u.searchParams);
-    if(u.origin===here.origin&&u.pathname===here.pathname){
-      const q=singleToken(u.searchParams),h=singleToken(new URLSearchParams(u.hash.slice(1)));
-      return q&&!u.hash?q:h&&!u.search?h:null;
-    }
-  }catch(e){}
-  return null;
-}
-function show(state,message,fields,kind){
-  $('state').textContent=state;$('state').className='state'+(kind?' '+kind:'');
-  $('message').textContent=message;$('fields').replaceChildren();
-  for(const [label,value] of fields||[]){
-    const item=document.createElement('div');item.className='item';
-    const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=label;dd.textContent=value;item.append(dt,dd);$('fields').append(item);
-  }
-}
-function validateResult(data){
-  if(!data||data.version!==1||!ALLOWED.includes(data.state)||typeof data.message!=='string'||data.message.length>600)throw Error('Unexpected verifier response');
-  const matched=data.state==='VERIFIED — ACTIVE'||data.state==='PILOT MATCH';
-  let fields=[];
-  if(matched){
-    if(!Array.isArray(data.fields)||data.fields.length!==LABELS.length)throw Error('Incomplete result');
-    fields=data.fields.map((pair,i)=>{
-      if(!Array.isArray(pair)||pair.length!==2||pair[0]!==LABELS[i]||typeof pair[1]!=='string'||!pair[1]||pair[1].length>300)throw Error('Invalid result field');
-      return [LABELS[i],pair[1]];
-    });
-    if(!/^X{3,}[0-9]{4}$/.test(fields[1][1]))throw Error('Unmasked result');
-  }
-  return {state:data.state,message:data.message,fields};
-}
-async function verify(token){
-  if(busy)return;
-  if(!TOKEN.test(token||'')){show('INVALID','Paste a complete Salur student verification link.',[],'bad');return;}
-  busy=true;lastToken=token;$('submit').disabled=true;$('again').hidden=true;$('retry').hidden=true;$('code').value='';
-  show('Checking ID card…','Please wait while we check the official registry.',[],'');
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),35000);
-  try{
-    const url=new URL(API);url.searchParams.set('format','json');url.searchParams.set('v',token);
-    const response=await fetch(url.toString(),{method:'GET',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});
-    if(!response.ok)throw Error('HTTP error');
-    const d=validateResult(await response.json());
-    const kind=d.state==='VERIFIED — ACTIVE'?'ok':['INVALID','REVOKED','EXPIRED'].includes(d.state)?'bad':'warn';
-    show(d.state,d.message,d.fields,kind);
-    $('form').hidden=true;$('again').hidden=false;lastToken=null;
-  }catch(e){
-    show('UNAVAILABLE','Could not connect to the college verifier. Try again, or open the original scanned link in a private browser window.',[],'warn');
-    $('form').hidden=false;$('retry').hidden=false;
-  }finally{clearTimeout(timer);busy=false;$('submit').disabled=false;}
-}
-$('form').addEventListener('submit',e=>{e.preventDefault();verify(parseLink($('code').value));});
-$('retry').addEventListener('click',()=>verify(lastToken));
-$('again').addEventListener('click',()=>{$('form').hidden=false;$('again').hidden=true;show('Verify a student ID card','Paste another verification link.',[],'');$('code').focus();});
-const current=new URL(location.href),hasToken=current.searchParams.has('v')||new URLSearchParams(current.hash.slice(1)).has('v');
-if(hasToken){
-  const q=singleToken(current.searchParams),h=singleToken(new URLSearchParams(current.hash.slice(1)));
-  const token=q&&!current.hash?q:h&&!current.search?h:null;
-  // Remove the bearer token from browser history after capturing it in memory.
-  try{history.replaceState(null,'',current.pathname);}catch(e){}
-  verify(token);
-}
+const labels=['Student Name','Student ID','Course','Year of Study','Admission Batch','Valid Upto'];
+const states={'VERIFIED — ACTIVE':['#13744b','✓'],'PILOT MATCH':['#a15312','⚠'],'INVALID':['#b42318','✕'],'REVOKED':['#b42318','✕'],'EXPIRED':['#a15312','⌛'],'UNAVAILABLE':['#a15312','!']};
+function show(state,message,fields=[]){$('state').textContent=state;$('state').style.color=states[state]?.[0]||'#052b53';$('symbol').textContent=states[state]?.[1]||'⌛';$('symbol').style.color=$('state').style.color;$('message').textContent=message;$('fields').replaceChildren();$('retry').hidden=state!=='UNAVAILABLE';if(state==='VERIFIED — ACTIVE'||state==='PILOT MATCH'){for(const label of labels){const pair=fields.find(x=>Array.isArray(x)&&x[0]===label);if(!pair)continue;const row=document.createElement('div');row.className='item';const k=document.createElement('span'),v=document.createElement('strong');k.textContent=label;v.textContent=String(pair[1]);row.append(k,v);$('fields').append(row);}}}
+async function verify(){show('Verifying…','Please wait while the college registry is checked.');if(tokens.length!==1||!/^[a-f0-9]{64}$/.test(tokens[0])){show('INVALID','Open a complete QR verification link.');return;}const url=new URL(endpoint);url.searchParams.set('v',tokens[0]);url.searchParams.set('format','json');const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),20000);try{const response=await fetch(url,{credentials:'omit',redirect:'follow',cache:'no-store',referrerPolicy:'no-referrer',signal:controller.signal});if(!response.ok)throw Error('HTTP');const data=await response.json();if(data.version!==1||!Object.prototype.hasOwnProperty.call(states,data.state)||typeof data.message!=='string')throw Error('Invalid response');if(['VERIFIED — ACTIVE','PILOT MATCH'].includes(data.state)&&(!Array.isArray(data.fields)||!labels.every(label=>data.fields.filter(x=>Array.isArray(x)&&x[0]===label&&typeof x[1]==='string'&&x[1].length>0).length===1)))throw Error('Incomplete response');show(data.state,data.message,Array.isArray(data.fields)?data.fields:[]);}catch(e){show('UNAVAILABLE','Verification is temporarily unavailable. Please retry or contact the college.');}finally{clearTimeout(timeout);}}
+$('retry').addEventListener('click',verify);verify();
 </script></body></html>
